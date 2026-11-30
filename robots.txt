@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wierengaverhuur.nl/sitemap.xml
