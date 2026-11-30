@@ -161,7 +161,7 @@ def footer(root):
     <li data-fill="email" class="tbd">E-mailadres volgt</li>
     <li data-fill="area" class="tbd">Werkgebied volgt</li></ul></div>
   </div>
-  <div class="fbottom"><span>© 2026 {NAME}<span data-hide-empty="kvk"> · KvK <span data-fill="kvk"></span></span></span><span>Website: <a href="https://opstapje-marketing.nl">Opstapje Marketing</a></span></div>
+  <div class="fbottom"><span>© 2026 {NAME}<span data-hide-empty="kvk"> · KvK <span data-fill="kvk"></span></span></span><a class="credit" href="https://opstapje-marketing.nl" aria-label="Website door Opstapje Marketing"><span>Website door</span><img src="{root}img/opstapje-marketing-logo.webp" alt="Opstapje Marketing" width="110" height="22" loading="lazy"></a></div>
  </div>
 </footer>
 <a class="wa" href="{root}contact.html" data-wa aria-label="Stuur René een WhatsApp">{I['wa']}<span>App René</span></a>
@@ -199,17 +199,17 @@ def form_block(root, title="Check of jouw datum nog vrij is", intro="Laat je geg
   <p class="soft">{intro}</p>
   <div class="line"><b>WhatsApp</b><a href="{root}contact.html" data-wa>Stuur René een bericht</a></div>
   <div class="line"><b>Telefoon</b><span data-fill="phone" class="tbd">Nummer volgt</span></div>
-  <div class="line"><b>E-mail</b><span data-fill="email" class="tbd">E-mailadres volgt</span></div>
+  <div class="line wide"><b>E-mail</b><span data-fill="email" class="tbd">E-mailadres volgt</span></div>
   <div class="line"><b>Werkgebied</b><span data-fill="area" class="tbd">Werkgebied volgt</span></div>
  </aside>
  <form class="req" id="form" novalidate>
   <label for="f-naam">Naam<input id="f-naam" name="naam" autocomplete="name" required aria-describedby="f-naam-err"><span class="err" id="f-naam-err" aria-live="polite"></span></label>
   <label for="f-tel">Telefoonnummer<input id="f-tel" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err"><span class="err" id="f-tel-err" aria-live="polite"></span></label>
   <label class="full" for="f-mail">E-mailadres<input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="f-mail-err"><span class="err" id="f-mail-err" aria-live="polite"></span></label>
-  <label for="f-datum">Datum van het feest <span class="opt">(optioneel)</span><input id="f-datum" name="datum" type="date"></label>
-  <label for="f-plaats">Plaats <span class="opt">(optioneel)</span><input id="f-plaats" name="plaats" autocomplete="address-level2"></label>
+  <label for="f-datum"><span>Datum van het feest <span class="opt">(optioneel)</span></span><input id="f-datum" name="datum" type="date"></label>
+  <label for="f-plaats"><span>Plaats <span class="opt">(optioneel)</span></span><input id="f-plaats" name="plaats" autocomplete="address-level2"></label>
   <label class="full" for="pick">Welk springkussen?<select id="pick" name="kussen"></select></label>
-  <label class="full" for="f-msg">Bericht <span class="opt">(optioneel)</span><textarea id="f-msg" name="bericht" placeholder="Bijvoorbeeld: verjaardag van 8 jaar, ongeveer 12 kinderen, grote tuin"></textarea></label>
+  <label class="full" for="f-msg"><span>Bericht <span class="opt">(optioneel)</span></span><textarea id="f-msg" name="bericht" placeholder="Bijvoorbeeld: verjaardag van 8 jaar, ongeveer 12 kinderen, grote tuin"></textarea></label>
   <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn pri full" type="submit">Verstuur aanvraag</button>
   <p class="fine full">Vrijblijvend: je zit nergens aan vast tot je zelf bevestigt. We gebruiken je gegevens alleen om je aanvraag te beantwoorden.</p>
