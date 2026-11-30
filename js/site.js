@@ -8,7 +8,7 @@ const SITE = {
   email: 'info@wierengaverhuur.nl',
   area: 'Groningen en omgeving',
   kvk: '',           // KvK-nummer
-  web3formsKey: ''   // access key van Web3Forms (account op het mailadres van René)
+  web3formsKey: 'c74bd1fd-5d43-448e-a1ea-57710550e6e5'   // Web3Forms (account op info@wierengaverhuur.nl)
 };
 
 /* Aanbod: één lijst voor de hele site (hero, formulier). */
