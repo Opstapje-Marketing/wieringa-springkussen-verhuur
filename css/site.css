@@ -289,3 +289,14 @@ body:has(main > .alt:last-child) footer.site{margin-top:0}
 body:has(main > .alt:last-child) footer.site::before{display:none}
 body:has(main > .alt:last-child) footer.site .wrap{border-top:1px solid #34488a;padding-top:48px}
 @media(max-width:400px){.brand{gap:8px}.brand img{width:40px}.brand b{font-size:1.0625rem;letter-spacing:.04em}.nav{gap:6px}.nav .btn.pri{padding:0 12px;font-size:.875rem}.burger{width:44px;height:44px;margin-left:4px}}
+/* labels voor nieuwe items (dec 2026) */
+.labels{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-self:start}
+.soon{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--pill);background:var(--navy);color:#fff;font-size:.8125rem;font-weight:700}
+.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+.side .labels .soon{font-size:.875rem;padding:6px 14px;background:var(--or);color:#1b1305}
+.side .labels .soon::before{background:var(--navy)}
+.card figure img{height:auto}
+.card .labels{justify-self:stretch}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.drop .th img{max-width:100%;max-height:48px;width:auto;height:auto}
+.mob .sub .th img{max-width:100%;max-height:40px;width:auto;height:auto}

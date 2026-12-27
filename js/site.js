@@ -16,7 +16,9 @@ const PRODUCTS = [
   {id:'beauty',slug:'beauty-castle',name:'Beauty Castle',type:'Springkussen met glijbaan',img:'springkussen-beauty-castle',tint:'#ffd6ea',desc:'Roze springkussen met lippenstift-torens, een glijbaan aan de zijkant en een springgedeelte met net.',tags:['Glijbaan','Veiligheidsnet','3D-figuren']},
   {id:'haai',slug:'haaienparadijs',name:'Haaienparadijs',type:'Combi met glijbaan',img:'springkussen-haaienparadijs',tint:'#cfe6fb',desc:'Onderwaterthema met stoere 3D-haaien, een overdekt springgedeelte en een glijbaan naar buiten.',tags:['Glijbaan','Met dak','3D-figuren']},
   {id:'clown',slug:'clown-mega-glijbaan',name:'Clown Mega Glijbaan',type:'Opblaasbare glijbaan XL',img:'opblaasbare-glijbaan-clown',tint:'#ffe1b8',desc:'Hoge dubbele glijbaan met klimwand en een vrolijke clown op de top. Een blikvanger op elk evenement.',tags:['Dubbele baan','Klimwand','Voor evenementen']},
-  {id:'jungle',slug:'jungle-paradise',name:'Jungle Paradise',type:'Overdekt springkussen',img:'springkussen-jungle-paradise',tint:'#d9f0c8',desc:'Klassiek springkussen met dak en palmbomen. Ruim springvlak, en het dak geeft schaduw op zonnige dagen.',tags:['Met dak','Ruim springvlak']}
+  {id:'jungle',slug:'jungle-paradise',name:'Jungle Paradise',type:'Overdekt springkussen',img:'springkussen-jungle-paradise',tint:'#d9f0c8',desc:'Klassiek springkussen met dak en palmbomen. Ruim springvlak, en het dak geeft schaduw op zonnige dagen.',tags:['Met dak','Ruim springvlak']},
+  {id:'kasteel',slug:'blauw-kasteel',name:'Blauw Kasteel',type:'Springkasteel met glijbaan',img:'springkussen-blauw-kasteel',tint:'#d9e6fb',soon:true,desc:'Groot blauw-wit kasteel met torens, een overdekt springgedeelte en een glijbaan.',tags:['Glijbaan','Met dak']},
+  {id:'sarah',slug:'sarah-en-abraham',name:'Sarah of Abraham',type:'Opblaasfiguur van 4 meter',img:'opblaasbare-sarah',tint:'#ffe6cc',soon:true,desc:'Opblaasbare Sarah of Abraham van 4 meter, met een rozet waarop je zelf de leeftijd instelt.',tags:['4 meter','Leeftijd instelbaar']}
 ];
 
 {
@@ -82,11 +84,12 @@ document.addEventListener('keydown', e => {
 
 /* --- hero op de homepage --- */
 const heroImg = $('#heroImg');
+const HERO = PRODUCTS.filter(p => !p.soon);
 if (heroImg) {
   let cur = 0, timer = null;
   const btns = $$('#rail button,#dots button');
   const show = i => {
-    cur = i; const p = PRODUCTS[i];
+    cur = i; const p = HERO[i];
     heroImg.classList.add('out');
     setTimeout(() => { heroImg.src = root + 'img/' + p.img + '-l.webp'; heroImg.alt = p.name + ', ' + p.type.toLowerCase(); heroImg.classList.remove('out'); }, reduce ? 0 : 220);
     $('#arch').setAttribute('fill', p.tint);
@@ -98,16 +101,16 @@ if (heroImg) {
   btns.forEach(b => b.addEventListener('click', () => { clearInterval(timer); show(+b.dataset.i); }));
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,select,textarea') || (mob && mob.classList.contains('open'))) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { clearInterval(timer); show((cur + (e.key === 'ArrowRight' ? 1 : PRODUCTS.length - 1)) % PRODUCTS.length); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { clearInterval(timer); show((cur + (e.key === 'ArrowRight' ? 1 : HERO.length - 1)) % HERO.length); }
   });
-  if (!reduce) timer = setInterval(() => show((cur + 1) % PRODUCTS.length), 5500);
+  if (!reduce) timer = setInterval(() => show((cur + 1) % HERO.length), 5500);
 }
 
 /* --- aanvraagformulier --- */
 const form = $('#form');
 if (form) {
   const pick = $('#pick');
-  pick.innerHTML = '<option value="">Weet ik nog niet / advies graag</option>' + PRODUCTS.map(p => `<option value="${p.name}">${p.name} (${p.type.toLowerCase()})</option>`).join('');
+  pick.innerHTML = '<option value="">Weet ik nog niet / advies graag</option>' + PRODUCTS.map(p => `<option value="${p.name}">${p.name} (${p.type.toLowerCase()})${p.soon ? ', vanaf 1 maart' : ''}</option>`).join('');
   const choose = id => { const p = PRODUCTS.find(x => x.id === id); if (p) pick.value = p.name; };
   const fromHash = () => { const m = location.hash.match(/^#aanvraag-(\w+)/); if (m) choose(m[1]); };
   fromHash(); addEventListener('hashchange', fromHash);

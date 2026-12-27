@@ -1,7 +1,7 @@
 """Bouwt de statische site van Wierenga Event & Springkussenverhuur naar /home/claude/site."""
 import json, os, html
 
-OUT = "/home/claude/site"
+OUT = os.path.dirname(os.path.abspath(__file__))
 SITE_URL = "https://wierengaverhuur.nl"
 NAME = "Wierenga Event & Springkussenverhuur"
 
@@ -34,6 +34,22 @@ P = [
             "Een fijne allrounder voor jongere kinderen en een vaste waarde op elk kinderfeestje."],
       feats=["Ruim springvlak", "Dak boven het springgedeelte", "Palmbomen en junglefiguren", "Lage opstap aan de voorkant"],
       fit=["Kinderfeestjes", "Jongere kinderen", "Familiedagen"]),
+ dict(id="kasteel", slug="blauw-kasteel", name="Blauw Kasteel", type="Springkasteel met glijbaan", img="springkussen-blauw-kasteel", tint="#d9e6fb", soon="Vanaf 1 maart", avail="het Blauw Kasteel",
+      short="Groot blauw-wit kasteel met torens, een overdekt springgedeelte en een glijbaan aan de zijkant.",
+      intro="Een echt sprookjeskasteel: blauw-witte muren, puntige torens op de hoeken en een dak boven het springvlak. Aan de zijkant glijden de kinderen via de glijbaan weer naar buiten.",
+      body=["Kinderen gaan via de brede opstap aan de voorkant naar binnen. Binnen springen ze onder een dak, met vensters van net, zodat je van buitenaf goed kunt meekijken.",
+            "Via de glijbaan aan de zijkant komen ze weer naar beneden, met een lange uitloop. Springen en glijden in één: perfect voor een kinderfeestje of een buurtfeest."],
+      feats=["Springgedeelte met dak", "Glijbaan aan de zijkant met lange uitloop", "Torens op de hoeken", "Vensters van net om mee te kijken"],
+      fit=["Kinderfeestjes", "Buurtfeesten", "Schoolfeesten"]),
+ dict(id="sarah", slug="sarah-en-abraham", name="Sarah en Abraham", type="Opblaasfiguur van 4 meter", img="opblaasbare-sarah", tint="#ffe6cc", soon="Vanaf 1 maart", noun="deze opblaasfiguur", avail="Sarah of Abraham",
+      short="Een 4 meter hoge opblaasbare Sarah of Abraham voor in de voortuin. Het getal op de rozet stel je zelf in.",
+      intro="Wordt er iemand 50, of een ander mooi getal? Zet een 4 meter hoge opblaasbare Sarah of Abraham in de voortuin. Een vrolijke verrassing die de hele straat ziet.",
+      body=["Sarah staat er met een fles in de hand en een feestelijke rozet op haar blouse. Abraham draagt een blauw colbert, heeft een toeter in de hand en ook zo'n rozet. Het getal op de rozet stel je zelf in. Of iemand nu 50, 65 of 75 wordt: het klopt altijd.",
+            "De pop staat in ongeveer 10 minuten. Een blower houdt hem opgeblazen; daarvoor is een gewoon stopcontact nodig."],
+      feats=["4 meter hoog, je ziet hem van ver", "Leeftijd op de rozet stel je zelf in", "Kies Sarah of Abraham", "In ongeveer 10 minuten opgezet"],
+      fit=["50e verjaardag", "Jubileum", "Pensioen"],
+      specs=[("Hoogte", "4 meter"), ("Leeftijd op de rozet", "Zelf in te stellen"), ("Opzetten", "Ca. 10 minuten"), ("Stroom", "Blower 380 W, 1 stopcontact"), ("Gewicht", "30 kg"), ("Keuze", "Sarah of Abraham")],
+      good=["Zet de pop op een vlakke plek met een stopcontact in de buurt", "Het is een decoratie: er wordt niet op geklommen", "Bij harde wind of onweer kan de pop niet buiten blijven staan"]),
 ]
 SPECS = [("Afmeting (l × b × h)", None), ("Benodigde ruimte", None), ("Leeftijd", None), ("Kinderen tegelijk", None), ("Stroom", "1 stopcontact (230V)"), ("Ondergrond", "Vlak, gras is ideaal")]
 
@@ -42,6 +58,7 @@ FAQ = [
   ("Hoe reserveer ik een springkussen?", "Vul het aanvraagformulier in of stuur René een WhatsApp met je datum, plaats en het springkussen dat je wilt. Je hoort dan of het vrij is en wat het kost. Pas als jullie samen alles hebben afgesproken, staat je reservering vast."),
   ("Hoe ver van tevoren moet ik reserveren?", "Hoe eerder, hoe meer keus. Vooral weekenden in het voorjaar en de zomer zijn snel vergeven. Is je feest al snel? App gerust, soms kan het nog."),
   ("In welke plaatsen verhuren jullie springkussens?", "Wierenga verhuurt springkussens in de stad Groningen en de dorpen in de omgeving, zoals Haren, Zuidlaren en Zuidhorn. Woon je wat verder weg? Vraag het gerust, dan hoor je of bezorgen bij jou mogelijk is."),
+  ("Kan ik ook een Sarah of Abraham huren?", "Ja. Vanaf 1 maart 2027 verhuurt Wierenga een opblaasbare Sarah en Abraham van 4 meter hoog. Het getal op de rozet stel je zelf in, dus ze passen bij elke verjaardag. Je kunt nu al aanvragen voor een datum vanaf 1 maart."),
   ("Kan ik meerdere springkussens tegelijk huren?", "Ja, dat kan. Zet in je aanvraag welke springkussens je wilt, dan kijkt René wat er op jouw datum mogelijk is."),
  ]),
  ("Bezorgen en opbouwen", [
@@ -101,9 +118,9 @@ def header(root, active):
     def cur(k):
         return ' aria-current="page"' if active == k else ""
     dd_items = "".join(
-        f'<li><a href="{root}aanbod/{p["slug"]}.html"><span class="th" style="background:{p["tint"]}"><img src="{root}img/{p["img"]}.webp" alt="" loading="lazy"></span><span><b>{p["name"]}</b><span>{p["type"]}</span></span></a></li>' for p in P)
+        f'<li><a href="{root}aanbod/{p["slug"]}.html"><span class="th" style="background:{p["tint"]}"><img src="{root}img/{p["img"]}.webp" alt="" loading="lazy"></span><span><b>{p["name"]}</b><span>{p["type"]}{" · " + p["soon"] if p.get("soon") else ""}</span></span></a></li>' for p in P)
     mob_items = "".join(
-        f'<li><a href="{root}aanbod/{p["slug"]}.html"><span class="th" style="background:{p["tint"]}"><img src="{root}img/{p["img"]}.webp" alt="" loading="lazy"></span><span><b>{p["name"]}</b><span>{p["type"]}</span></span></a></li>' for p in P)
+        f'<li><a href="{root}aanbod/{p["slug"]}.html"><span class="th" style="background:{p["tint"]}"><img src="{root}img/{p["img"]}.webp" alt="" loading="lazy"></span><span><b>{p["name"]}</b><span>{p["type"]}{" · " + p["soon"] if p.get("soon") else ""}</span></span></a></li>' for p in P)
     aanbod_cur = ' class="cur"' if active == "aanbod" else ""
     return f"""<a class="sr" href="#main">Naar de inhoud</a>
 <div class="topbar"><div class="wrap">
@@ -120,7 +137,7 @@ def header(root, active):
   <nav aria-label="Hoofdmenu">
    <ul class="menu">
     <li><button type="button" id="ddBtn" aria-expanded="false" aria-controls="dd"{aanbod_cur}>Aanbod {I['chev']}</button>
-     <div class="drop" id="dd"><ul>{dd_items}</ul><a class="all" href="{root}aanbod.html">Bekijk alle springkussens {I['arrow']}</a></div></li>
+     <div class="drop" id="dd"><ul>{dd_items}</ul><a class="all" href="{root}aanbod.html">Bekijk het hele aanbod {I['arrow']}</a></div></li>
     <li><a href="{root}zo-werkt-het.html"{cur('werk')}>Zo werkt het</a></li>
     <li><a href="{root}werkgebied.html"{cur('gebied')}>Werkgebied</a></li>
     <li><a href="{root}vragen.html"{cur('vragen')}>Vragen</a></li>
@@ -184,10 +201,14 @@ def crumbs(root, items):
     return f'<nav class="crumbs" aria-label="Kruimelpad"><ol>{"".join(li)}</ol></nav>\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
 
 
+def soon_html(p):
+    return f'<span class="soon">{p["soon"]}</span>' if p.get("soon") else ""
+
+
 def card(root, p, h="h3"):
     return f"""<article class="card" style="--tint:{p['tint']}">
  <figure><img src="{root}img/{p['img']}.webp" alt="{p['name']}, {p['type'].lower()}" loading="lazy" width="520" height="400"></figure>
- <div class="body"><span class="type">{p['type']}</span><{h}><a href="{root}aanbod/{p['slug']}.html">{p['name']}</a></{h}><p>{p['short']}</p>
+ <div class="body"><div class="labels"><span class="type">{p['type']}</span>{soon_html(p)}</div><{h}><a href="{root}aanbod/{p['slug']}.html">{p['name']}</a></{h}><p>{p['short']}</p>
   <div class="row"><span class="price" style="font-size:1.0625rem">Prijs op aanvraag</span><a class="more" href="{root}aanbod/{p['slug']}.html">Bekijk {I['arrow']}</a></div></div>
 </article>"""
 
@@ -282,7 +303,7 @@ LOCAL = f"""<section class="band" style="padding-top:0">
 # ---------------- HOME ----------------
 r = ""
 p0 = P[0]
-rail = "".join(f'<button type="button" data-i="{i}" aria-label="{p["name"]}"{" class=on" if i == 0 else ""}></button>' for i, p in enumerate(P))
+rail = "".join(f'<button type="button" data-i="{i}" aria-label="{p["name"]}"{" class=on" if i == 0 else ""}></button>' for i, p in enumerate(P[:4]))
 home = head("Springkussen huren in Groningen | Wierenga Event & Springkussenverhuur", "Springkussen of opblaasbare glijbaan huren in Groningen en omgeving? Bij Wierenga huur je vrolijke springkussens voor kinderfeestjes, buurtfeesten en evenementen. Check vrijblijvend je datum.", r, "/", org_ld) + f'<body data-root="{r}">\n' + header(r, "home") + f"""<main id="main">
 <section class="band" style="padding-top:clamp(12px,2vw,24px);padding-bottom:0">
  <div class="wrap hero">
@@ -315,9 +336,9 @@ home = head("Springkussen huren in Groningen | Wierenga Event & Springkussenverh
 
 <section class="band" id="aanbod">
  <div class="wrap">
-  <div class="head"><h2>Ons aanbod</h2><p>Springkussens met glijbaan, een overdekt jungle-kussen en een mega glijbaan voor grotere feesten. Het aanbod groeit, vraag gerust naar wat er nog meer kan.</p></div>
+  <div class="head"><h2>Ons aanbod</h2><p>Springkussens met glijbaan, een overdekt jungle-kussen en een mega glijbaan voor grotere feesten. Nieuw vanaf 1 maart: het Blauw Kasteel en een opblaasbare Sarah en Abraham van 4 meter.</p></div>
   <div class="grid">{''.join(card(r, p) for p in P)}</div>
-  <ul class="occ" aria-label="Geschikt voor"><li>Kinderfeestjes</li><li>Buurtfeesten</li><li>Schoolfeesten</li><li>Bedrijfsevenementen</li><li>Familiedagen</li><li>Bruiloften</li></ul>
+  <ul class="occ" aria-label="Geschikt voor"><li>Kinderfeestjes</li><li>Buurtfeesten</li><li>Schoolfeesten</li><li>Bedrijfsevenementen</li><li>Familiedagen</li><li>Bruiloften</li><li>50e verjaardagen</li></ul>
  </div>
 </section>
 LOCALBLOCK
@@ -363,8 +384,8 @@ home = home.replace("LOCALBLOCK", LOCAL)
 write("index.html", home)
 
 # ---------------- AANBOD ----------------
-aan = head("Springkussens en glijbanen huren in Groningen | Aanbod Wierenga", "Alle springkussens en opblaasbare glijbanen die je in Groningen en omgeving huurt bij Wierenga: Beauty Castle, Haaienparadijs, Clown Mega Glijbaan en Jungle Paradise.", r, "/aanbod") + f'<body data-root="{r}">\n' + header(r, "aanbod") + crumbs(r, [("Home", "index.html"), ("Aanbod", None)]) + f"""<main id="main">
-<section class="phead"><div class="wrap"><h1>Springkussens en glijbanen huren</h1><p class="lead">Van een roze beauty-kasteel tot een mega glijbaan van een paar meter hoog: hier vind je alles wat je in Groningen en omgeving bij Wierenga kunt huren. Klik op een springkussen voor meer informatie, of vraag direct een prijs aan.</p></div></section>
+aan = head("Springkussens en glijbanen huren in Groningen | Aanbod Wierenga", "Alle springkussens en opblaasbare glijbanen die je in Groningen en omgeving huurt bij Wierenga: Beauty Castle, Haaienparadijs, Clown Mega Glijbaan, Jungle Paradise, Blauw Kasteel en Sarah en Abraham.", r, "/aanbod") + f'<body data-root="{r}">\n' + header(r, "aanbod") + crumbs(r, [("Home", "index.html"), ("Aanbod", None)]) + f"""<main id="main">
+<section class="phead"><div class="wrap"><h1>Springkussens en glijbanen huren</h1><p class="lead">Van een roze beauty-kasteel tot een mega glijbaan van een paar meter hoog: hier vind je alles wat je in Groningen en omgeving bij Wierenga kunt huren. Nieuw vanaf 1 maart: het Blauw Kasteel en een opblaasbare Sarah en Abraham. Klik op een item voor meer informatie, of vraag direct een prijs aan.</p></div></section>
 <section class="band" style="padding-top:clamp(56px,6vw,80px)">
  <div class="wrap">
   <div class="grid">{''.join(card(r, p, 'h2') for p in P)}</div>
@@ -388,20 +409,20 @@ write("aanbod.html", aan.replace('<li class="step" style="counter-increment:none
 # ---------------- PRODUCTEN ----------------
 for p in P:
     r2 = "../"
-    others = [o for o in P if o["id"] != p["id"]]
-    specs = "".join(f'<li><b>{k}</b><span{" class=tbd" if v is None else ""}>{v or "volgt"}</span></li>' for k, v in SPECS)
+    others = [o for o in P if o["id"] != p["id"]][:3]
+    specs = "".join(f'<li><b>{k}</b><span{" class=tbd" if v is None else ""}>{v or "volgt"}</span></li>' for k, v in p.get("specs", SPECS))
     ld = {"@context": "https://schema.org", "@type": "Product", "name": f'{p["name"]} ({p["type"].lower()})', "description": p["intro"], "image": f'{SITE_URL}/img/{p["img"]}-l.webp', "brand": {"@type": "Brand", "name": "Wierenga"}}
     pg = head(f'{p["name"]} huren in Groningen | Wierenga', f'{p["name"]} huren in Groningen en omgeving: {p["short"]} Vraag vrijblijvend beschikbaarheid en prijs aan bij Wierenga.', r2, f'/aanbod/{p["slug"]}', f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n') + f'<body data-root="{r2}">\n' + header(r2, "aanbod") + crumbs(r2, [("Home", "../index.html"), ("Aanbod", "../aanbod.html"), (p["name"], None)]) + f"""<main id="main">
 <section class="band" style="padding-top:clamp(24px,3vw,40px)">
  <div class="wrap prod">
   <div class="stage">{arch_svg(p['tint'])}<img src="../img/{p['img']}-l.webp" alt="{p['name']}, {p['type'].lower()}" width="820" height="820"></div>
   <div class="side">
-   <div style="display:grid;gap:16px"><span class="badge">{p['type']}</span><h1>{p['name']} huren</h1><p class="lead">{p['intro']}</p></div>
+   <div style="display:grid;gap:16px"><div class="labels"><span class="badge">{p['type']}</span>{soon_html(p)}</div><h1>{p['name']} huren</h1><p class="lead">{p['intro']}</p></div>
    <ul class="tags">{''.join(f'<li>{t}</li>' for t in p['fit'])}</ul>
    <ul class="specs" aria-label="Kenmerken">{specs}</ul>
    <div class="pricebox">
     <p class="price" style="font-size:1.5rem">Prijs op aanvraag</p>
-    <p>Geef je datum en plaats door. René laat je weten of de {p['name']} vrij is en wat het kost en hoe bezorgen gaat.</p>
+    <p>{("Te huur vanaf 1 maart 2027. Je kunt nu al aanvragen voor een datum vanaf dan. " if p.get("soon") else "")}Geef je datum en plaats door. René laat je weten of {p.get("avail", "de " + p['name'])} vrij is en wat het kost en hoe bezorgen gaat.</p>
     <a class="btn pri" href="../contact.html#aanvraag-{p['id']}">{CTA}</a>
     <a class="btn sec" href="../contact.html" data-wa>Vraag het via WhatsApp</a>
    </div>
@@ -410,9 +431,9 @@ for p in P:
 </section>
 <section class="band" style="padding-top:0">
  <div class="wrap prod" style="align-items:start">
-  <div class="prose"><h2>Over dit springkussen</h2>{''.join(f'<p>{x}</p>' for x in p['body'])}</div>
+  <div class="prose"><h2>Over {p.get("noun", "dit springkussen")}</h2>{''.join(f'<p>{x}</p>' for x in p['body'])}</div>
   <div class="prose"><h2>Kenmerken</h2><ul class="checks">{''.join(f'<li>{x}</li>' for x in p['feats'])}</ul>
-   <h3 style="margin-top:16px">Goed om te weten</h3><ul class="checks"><li>Een volwassene houdt altijd toezicht</li><li>Je hebt een stopcontact in de buurt nodig</li><li>Bij harde wind of onweer wordt er niet gesprongen</li></ul>
+   <h3 style="margin-top:16px">Goed om te weten</h3><ul class="checks">{''.join(f'<li>{x}</li>' for x in p.get("good", ["Een volwassene houdt altijd toezicht", "Je hebt een stopcontact in de buurt nodig", "Bij harde wind of onweer wordt er niet gesprongen"]))}</ul>
    <p><a href="../zo-werkt-het.html">Lees hoe huren werkt</a></p></div>
  </div>
 </section>
